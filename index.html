@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>DOG RUN & CAFE DOPA | 公式サイト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --accent: #4CAF50;
+      --accent-dark: #2f7b34;
+      --bg: #faf6ec;
+      --text: #333333;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #eadfc9;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-block img {
+      width: 90px;
+      border-radius: 4px;
+    }
+
+    .site-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      background: #e8f7ea;
+      transition: 0.2s;
+    }
+
+    /* ===== 全体レイアウト ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    section {
+      padding: 32px 0;
+    }
+
+    .section-inner {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      border-left: 6px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== HERO ===== */
+    .hero-wrap {
+      margin-top: 12px;
+    }
+
+    .hero {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+      min-height: 260px;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.15), rgba(0,0,0,0.65)),
+        url("hero-dogrun.jpg") center/cover no-repeat;
+      /* → 横長のメイン写真を hero-dogrun.jpg の名前でアップロード */
+    }
+
+    .hero-body {
+      padding: 28px 22px;
+      max-width: 520px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .hero-lead {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero-cta {
+      margin-top: 14px;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark);
+      transition: 0.2s;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    /* ===== NEWS ===== */
+    .news-list {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .news-list li + li {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #e0d3bf;
+    }
+
+    .news-date {
+      font-weight: 600;
+      margin-right: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .about-grid p + p {
+      margin-top: 6px;
+    }
+
+    .about-info {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .about-info dt {
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .about-info dd {
+      margin-left: 0;
+    }
+
+    .about-photo img {
+      border-radius: 14px;
+    }
+
+    /* ===== PRICE ===== */
+    .image-card {
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #f2e4c7;
+    }
+    .image-card + .image-card {
+      margin-top: 10px;
+    }
+    .image-caption {
+      font-size: 11px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* ===== ACCESS ===== */
+    .access-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      min-height: 260px;
+    }
+
+    .access-info dl {
+      font-size: 14px;
+    }
+
+    .access-info dt {
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .access-info dd {
+      margin-left: 0;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-sub {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      background: #f7fff8;
+    }
+
+    .btn-sub:hover {
+      background: #e8f7ea;
+      transition: 0.2s;
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      max-width: 1100px;
+      margin: 12px auto 20px;
+      padding: 10px 16px;
+      font-size: 11px;
+      color: #666;
+      text-align: center;
+    }
+
+    /* ===== スマホ対応 ===== */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .logo-block img {
+        width: 80px;
+      }
+      .hero {
+        min-height: 220px;
+        align-items: flex-end;
+      }
+      .hero-body {
+        padding: 20px 18px;
+      }
+      .hero h1 {
+        font-size: 20px;
+      }
+      .about-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-wrap iframe {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <img src="logo-dopa.jpg" alt="DOG RUN & CAFE DOPA ロゴ">
+        <!-- ↑ ロゴ画像ファイルを logo-dopa.jpg という名前でアップロード -->
+        <div class="site-name">
+          室内型 DOG RUN & CAFE DOPA<br>
+          定禅寺通り沿いのドッグラン & カフェ
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#news">NEWS</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#price">料金</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#contact">ご予約・お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero-wrap">
+      <div class="hero">
+        <div class="hero-body">
+          <div class="hero-tag">INDOOR DOG RUN & CAFE</div>
+          <h1>雨の日も、夜も。<br>街なかで遊べる室内ドッグラン</h1>
+          <p class="hero-lead">
+            宮城県仙台市・定禅寺通り沿いの室内型ドッグラン＆カフェ。<br>
+            わんちゃんと一緒に遊べて、食事も楽しめるくつろぎの空間です。
+          </p>
+          <div class="hero-badges">
+            <span class="hero-badge">室内ドッグラン</span>
+            <span class="hero-badge">ペットホテル</span>
+            <span class="hero-badge">ドッグカフェ</span>
+            <span class="hero-badge">10:00〜翌4:00</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn-main" href="#contact">ご予約・お問い合わせはこちら</a>
+            <div class="hero-note">※Instagram / LINE からも受付中です</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NEWS ===== -->
+    <section id="news">
+      <div class="section-inner">
+        <h2 class="section-title">NEWS - お知らせ</h2>
+        <ul class="news-list">
+          <li>
+            <span class="news-date">2025.11.19</span>
+            <span>公式サイト（β版）を公開しました。</span>
+          </li>
+          <li>
+            <span class="news-date">2025.11.01</span>
+            <span>ペットホテルプランの料金を一部改定しました。</span>
+          </li>
+          <!-- 必要に応じて増やしてOK -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="section-inner">
+        <h2 class="section-title">ABOUT - お店について</h2>
+        <div class="about-grid">
+          <div>
+            <p>
+              宮城県仙台市・定禅寺通り沿いにある室内型ドッグラン＆カフェです。<br>
+              天候や季節を気にせず、人工芝のドッグランスペースでわんちゃんと思い切り遊べます。
+            </p>
+            <p>
+              飼い主様向けのフード＆ドリンク、わんちゃんメニュー、ペットホテル・一時預かりサービスもご用意。
+              夜はバーのような雰囲気の中で、ゆったりとお過ごしいただけます。
+            </p>
+
+            <dl class="about-info">
+              <dt>住所</dt>
+              <dd>宮城県仙台市国分町2丁目15-16 デイジービルディング9F</dd>
+
+              <dt>営業時間</dt>
+              <dd>10:00〜翌4:00（不定休）</dd>
+
+              <dt>アクセス</dt>
+              <dd>仙台市地下鉄南北線「勾当台公園駅」徒歩3分／近隣コインパーキング有</dd>
+            </dl>
+          </div>
+          <div class="about-photo">
+            <img src="dogrun-main.jpg" alt="DOG RUN & CAFE DOPA 店内写真">
+            <!-- ↑ 店内の横長写真を dogrun-main.jpg でアップ -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICE ===== -->
+    <section id="price">
+      <div class="section-inner">
+        <h2 class="section-title">PRICE - ご利用料金</h2>
+        <p style="font-size:14px; margin-bottom:10px;">
+          ドッグラン会員・ビジター料金、ペットホテル・一時預かり、カフェメニューなどの料金表です。
+          最新の内容は店頭または公式SNSでもご案内しています。
+        </p>
+
+        <div class="image-card">
+          <img src="price-dogrun-1.jpg" alt="ドッグラン料金表">
+          <div class="image-caption">ドッグラン利用料金（会員・ビジター）</div>
+        </div>
+
+        <div class="image-card">
+          <img src="price-dogrun-2.jpg" alt="注意事項">
+          <div class="image-caption">ご利用にあたっての注意事項</div>
+        </div>
+
+        <div class="image-card">
+          <img src="menu-main.jpg" alt="カフェメニュー">
+          <div class="image-caption">フード / ドリンク / DOGメニュー</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ACCESS ===== -->
+    <section id="access">
+      <div class="section-inner">
+        <h2 class="section-title">ACCESS - アクセス</h2>
+        <div class="access-grid">
+          <div class="map-wrap">
+            <!-- ↑ Google Map 埋め込み用。まだなければ画像でもOK -->
+            <!-- Google Map 取得したら src のURLだけ差し替えれば動きます -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=YOUR_GOOGLE_MAPS_EMBED_URL"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="access-info">
+            <dl>
+              <dt>住所</dt>
+              <dd>宮城県仙台市国分町2丁目15-16 デイジービルディング9F</dd>
+
+              <dt>最寄り駅</dt>
+              <dd>仙台市地下鉄南北線「勾当台公園駅」徒歩3分</dd>
+
+              <dt>駐車場</dt>
+              <dd>専用駐車場はございません。近隣のコインパーキングをご利用ください。</dd>
+
+              <dt>電話</dt>
+              <dd><a href="tel:080-XXXX-XXXX">080-XXXX-XXXX</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="section-inner">
+        <h2 class="section-title">ご予約・お問い合わせ</h2>
+        <p style="font-size:14px;">
+          ドッグランのご利用、ペットホテル・一時預かりのご予約、貸切利用のご相談などは、<br>
+          下記のいずれかの方法でお問い合わせください。
+        </p>
+
+        <div class="contact-buttons">
+          <a class="btn-main" href="https://www.instagram.com/◯◯◯" target="_blank" rel="noopener">
+            Instagram から問い合わせる
+          </a>
+          <a class="btn-sub" href="https://line.me/R/ti/p/◯◯◯" target="_blank" rel="noopener">
+            LINE 公式アカウント
+          </a>
+          <a class="btn-sub" href="tel:080-XXXX-XXXX">
+            電話で問い合わせる
+          </a>
+        </div>
+
+        <p style="font-size:12px; margin-top:10px; color:#666;">
+          ※営業時間外のお問い合わせは、返信までお時間をいただく場合がございます。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; DOG RUN & CAFE DOPA / 室内型DOG RUN & CAFE DOPA 定禅寺
+  </footer>
+
+</body>
+</html>
